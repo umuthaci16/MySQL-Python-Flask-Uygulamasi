@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anasayfa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/anasayfa.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+    <ul class="navbar-menu">
+        <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+        <li><a href="/odalar">Odalar</a></li>
+        <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+        <li><a href="/personel-girisi">Çıkış</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Kayıtlı Öğrenciler</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="message-container">
+          {% for message in messages %}
+            <div class="message">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/" class="search-form">
+      <input type="text" name="arama" placeholder="T.C. giriniz">
+      <button type="submit">Ara</button>
+    </form>
+    <p style="text-align: center; ">Toplam kayıtlı öğrenci sayısı: <b>{{ sayi }}</b></p>
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>T.C</th>
+          <th>Ad</th>
+          <th>Soyad</th>
+          <th>Mail</th>
+          <th>Telefon</th>
+          <th>Oda Numarası</th>
+          <th>Kayıt Tarihi</th>
+          <th>Adres</th>
+          <th>Doğum tarihi</th>
+          
+          <th>Bilgileri düzenle</th>
+          <th>Öğrenci kaydını sil</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in liste %}
+          <tr>
+            <td><a href="{{ url_for('ogrenci_bilgileri', tc_no=user[0]) }}">{{user[0]}}</a></td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>{{ user[3] }}</td>
+            <td>{{ user[4] }}</td>
+            <td>{{ user[5] }}</td>
+            <td>{{ user[6] }}</td>
+            <td>{{ user[7] }}</td>
+            <td>{{ user[8] }}</td>
+            <td>
+              <form action="/duzenle" method="POST">
+                <input type="hidden" name="kullanici_degisiklik" value="{{ user[0] }}">
+                <button type="submit">Düzenle</button>
+              </form>
+            </td>
+            <td>
+              <form action="/kullanici-sil" method="POST">
+                <input type="hidden" name="kullanici_silme" value="{{ user[0] }}">
+                <button type="submit">Sil</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    
+  </main>
+</body>
+</html>

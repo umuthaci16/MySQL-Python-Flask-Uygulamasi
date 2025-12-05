@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Düzenleme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/duzenle.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+        <ul class="navbar-menu">
+            <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+            <li><a href="/odalar">Odalar</a></li>
+            <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+            <li><a href="/personel-girisi">Çıkış</a></li>
+        </ul>
+    </nav>
+
+    <main class="edit-main">
+        <h1>Düzenlenecek Kişinin Bilgileri</h1>
+        
+        <form action="/kullanici-guncelle" method="POST" class="edit-form">
+            <table class="edit-table">
+                <thead>
+                    <tr>
+                        <th>Ad</th>
+                        <th>Soyad</th>
+                        <th>Mail</th>
+                        <th>Telefon</th>
+                        <th>Oda Numarası</th>
+                        <th>Adres</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" name="ad" value="{{ user[1] }}" required></td>
+                        <td><input type="text" name="soyad" value="{{ user[2] }}" required></td>
+                        <td><input type="email" name="mail" value="{{ user[3] }}" required></td>
+                        <td><input type="text" name="telefon" value="{{ user[4] }}" required></td>
+                        <td><input type="text" name="oda_no" value="{{ user[5] }}" required></td>
+                        <td><input type="text" name="adres" value="{{ user[7] }}" required></td>
+                    </tr>
+                </tbody>
+            </table>
+            <input type="hidden" name="degisiklik_yap" value="{{ user[0] }}">
+            <button type="submit" class="submit-button">Düzenle</button>
+        </form>
+    </main>
+</body>
+</html>

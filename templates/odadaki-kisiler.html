@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odadaki kişiler</title>
+    <link rel="stylesheet" href="/static/odadaki-kisiler.css">
+</head>
+<body>
+     
+    <nav class="navbar">
+        <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+        <ul class="navbar-menu">
+            <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+            <li><a href="/odalar">Odalar</a></li>
+            <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+            <li><a href="/personel-girisi">Çıkış</a></li>
+        </ul>
+      </nav>
+
+
+    <h1>Odadaki kişiler</h1>
+    {% for user in liste %}
+        <p>{{ user[0] }}</p>
+    {% endfor %}
+</body>
+</html>

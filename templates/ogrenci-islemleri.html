@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Kayıt</title>
+    
+    <link rel="stylesheet" href="/static/ogrenci.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+        <ul class="navbar-menu">
+            <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+            <li><a href="/odalar">Odalar</a></li>
+            <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+            <li><a href="/personel-girisi">Çıkış</a></li>
+        </ul>
+      </nav>
+   
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+          <ul>
+          {% for message in messages %}
+              <li>{{ message }}</li>
+          {% endfor %}
+          </ul>
+      {% endif %}
+  {% endwith %}
+
+      <h2 style="text-align: center;">Öğrenci Ekle</h2>
+      <form method="POST">
+          <input type="text" name="tc_no" placeholder="T.C" required>
+          <input type="text" name="adi" placeholder="Ad" required>
+          <input type="text" name="soyadi" placeholder="Soyad" required>
+          <input type="tel" name="telefon" placeholder="Telefon(5 ile başlamalı)" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="text" name="adres" placeholder="Adres" required>
+          <input type="text" name="oda_no" placeholder="Oda Numarası" required>
+          <p>Doğum tarihi</p>
+          <input type="date" name="dogum_tarihi" placeholder="Doğum tarihi" required>
+          
+          <button type="submit">Ekle</button>
+      </form>
+    
+
+</body>
+</html>

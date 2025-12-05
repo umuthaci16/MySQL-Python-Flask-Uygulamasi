@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci bilgisi</title>
+<link rel="stylesheet" href="/static/ogrenci-bilgileri.css">
+</head>
+<body>
+    
+   
+    <nav class="navbar">
+        <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+        <ul class="navbar-menu">
+            <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+            <li><a href="/odalar">Odalar</a></li>
+            <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+            <li><a href="/personel-girisi">Çıkış</a></li>
+        </ul>
+      </nav>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+    
+    {% for bilgi in bilgiler %}
+        <h1>Öğrenci bilgileri</h1>
+        <p>T.C. Kimlik No: {{ bilgi[0] }}</p>
+        <p>Ad: {{ bilgi[1] }}</p>
+        <p>Soyad: {{ bilgi[2] }}</p>
+        <p>Mail: {{ bilgi[3] }}</p>
+        <p>Telefon: {{ bilgi[4] }}</p>
+        <p>Oda Numarası: {{ bilgi[5] }}</p>
+        <p>Kayıt Tarihi: {{ bilgi[6] }}</p>
+        <p>Adres: {{ bilgi[7] }}</p>
+        <p>Doğum tarihi: {{ bilgi[8] }}</p>
+        
+    {% endfor %}
+    
+    <h1>Disiplin kayıtları</h1>
+    {% for kayit in disiplin_kayitlari %}
+        
+        <p>Kayıt No: {{ kayit[0] }}</p>
+        <p>Açıklama: {{ kayit[1] }}</p>
+        <p>Kayıt Tarihi: {{ kayit[2] }}</p>
+        <br>
+    {% endfor %}
+    <h1>Disiplin kaydı ekle</h1>
+    <form action="/disiplin_kaydi_ekle" , method="post">
+    <input type="text" name="tc_no" placeholder="T.C" required>
+    <input type="text" name="aciklama" placeholder="Açıklama" required>
+     <button type="submit">Kayıt ekle</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personel Bilgisi</title>
+    <link rel="stylesheet" href="/static/personel-bilgileri.css">
+</head>
+
+<body>
+      
+    <nav class="navbar">
+        <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+        <ul class="navbar-menu">
+            <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+            <li><a href="/odalar">Odalar</a></li>
+            <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+            <li><a href="/personel-girisi">Çıkış</a></li>
+        </ul>
+    </nav>
+
+    <h1>Personel Bilgisi</h1>
+    {% for bilgi in personel %}
+    <p>Personel Numarası: {{bilgi[0]}}</p>
+    <p>Adı: {{bilgi[1]}}</p>
+    <p>Soyadı: {{bilgi[2]}}</p>
+    <p>Mail: {{bilgi[3]}}</p>
+    <p>Adres: {{bilgi[4]}}</p>
+    <p>Telefon: {{bilgi[5]}}</p>
+    <p>Departman: {{bilgi[6]}}</p>
+    {% endfor %}
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personel Girişi</title>
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+
+ 
+
+
+
+    
+    <form action="/personel-giris-yap", method="post">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+        <h1>Giriş Yap</h1>
+        <label for="personel_no">Personel No:</label>
+        <input type="text" name="personel_no" id="personel_no">
+        
+        <label for="sifre">Şifre:</label>
+        <input type="password" name="sifre" id="sifre">
+        
+        <button type="submit">Giriş Yap</button>
+    </form>
+</body>
+</html>

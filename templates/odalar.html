@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/anasayfa.css">
+    <title>Odalar</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand"><a href="/">Yurt Kayıt Sistemi</a></div>
+        <ul class="navbar-menu">
+            <li><a href="/ogrenci-islemleri">Öğrenci İşlemleri</a></li>
+            <li><a href="/odalar">Odalar</a></li>
+            <li><a href="/personel-bilgisi">Personel Bilgisi</a></li>
+            <li><a href="/personel-girisi">Çıkış</a></li>
+        </ul>
+      </nav>
+    
+      <form action="/siralama" method="POST">
+        <label for="options">Sıralama biçimi</label>
+        <select id="options" name="selected_option">
+            <option value="option1">Dolu odaları göster</option>
+            <option value="option2">Boş odaları göster</option>
+            
+        </select>
+        <button type="submit">Sırala</button>
+    </form>
+    <table style="text-align: center;" border="1">
+        <thead>
+            <tr>
+                <th>Oda no</th>
+                <th>Kişi sayısı</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for oda in liste %}
+                <tr>
+                    <td><a href="{{ url_for('odadaki_kisiler', oda_no=oda[0]) }}">{{ oda[0] }}</a></td>
+                    <td>{{oda[1]}}</td>
+                    
+                    
+
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* Temel sıfırlamalar ve genel stil */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f9f4; /* Soluk yeşil arka plan */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: #2c6b2f; /* Yeşil başlık rengi */
+    margin-bottom: 1rem;
+}
+
+/* Form container */
+form {
+    background-color: #ffffff; /* Beyaz arka plan */
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Input ve label stilleri */
+label {
+    display: block;
+    margin: 0.5rem 0 0.25rem;
+    color: #4b8c44; /* Yeşil renkli etiketler */
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 0.5rem 0 1rem;
+    border: 2px solid #d1e7d2; /* Yeşil tonlarında ince kenarlık */
+    border-radius: 5px;
+    font-size: 1rem;
+    color: #333;
+    background-color: #f1f8f1; /* Soluk yeşil arka plan */
+}
+
+input:focus {
+    border-color: #5cb85c; /* Yeşil tonunda focus border */
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 150, 0, 0.4);
+}
+
+/* Button stilleri */
+button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #5cb85c; /* Canlı yeşil buton */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #4cae4c; /* Buton hover rengi */
+}
+
+/* Mesajlar için stil */
+ul {
+    list-style-type: none;
+    margin-bottom: 1rem;
+    padding-left: 0;
+}
+
+ul li {
+    color: #e74c3c; /* Kırmızı renkli mesajlar */
+    font-weight: bold;
+}
